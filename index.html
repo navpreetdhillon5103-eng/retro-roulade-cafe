@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Retro Roulade Café – Patiala</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --brown-dark:   #3b1f0e;
+      --brown-mid:    #6b3a1f;
+      --brown-warm:   #9c5a2d;
+      --gold:         #c9944a;
+      --gold-light:   #e3b97a;
+      --cream:        #f5eed8;
+      --cream-light:  #fdf8ef;
+      --cream-dark:   #e8dcc0;
+      --text-dark:    #2a1206;
+      --text-mid:     #5a3520;
+      --white:        #fffdf7;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--cream-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(59, 31, 14, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--gold);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 0.6rem 4rem; }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-logo span { font-style: italic; color: var(--cream); }
+
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-dark);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-book {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+      background: var(--gold);
+      color: var(--brown-dark);
+      border: none; padding: 0.55rem 1.5rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .nav-book:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold-light); transition: 0.3s; }
+
+    /* ── HERO ── */
+    #home {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--brown-dark);
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,148,74,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(107,58,31,0.5) 0%, transparent 50%),
+        linear-gradient(135deg, #1a0a03 0%, #3b1f0e 40%, #5a2d10 100%);
+    }
+    .hero-ornament {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .hero-ornament svg { width: 700px; height: 700px; opacity: 0.07; }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 2rem;
+      animation: heroFade 1.2s ease forwards;
+    }
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-badge {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      color: var(--cream-light);
+      line-height: 1.05;
+      margin-bottom: 0.3rem;
+    }
+    .hero-title em { color: var(--gold-light); font-style: italic; }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.8rem;
+    }
+    .hero-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin: 1.4rem auto;
+    }
+    .hero-divider span { height: 1px; width: 80px; background: var(--gold); opacity: 0.6; }
+    .hero-divider i { color: var(--gold); font-size: 1.2rem; }
+    .hero-desc {
+      font-size: 1.15rem; color: var(--cream-dark);
+      max-width: 500px; margin: 0 auto 2.5rem;
+      line-height: 1.8; font-weight: 300;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      background: var(--gold); color: var(--brown-dark);
+      padding: 0.9rem 2.5rem; text-decoration: none;
+      transition: all 0.3s; border: 2px solid var(--gold);
+      display: inline-block;
+    }
+    .btn-primary:hover { background: transparent; color: var(--gold); }
+    .btn-outline {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      background: transparent; color: var(--cream);
+      padding: 0.9rem 2.5rem; text-decoration: none;
+      border: 2px solid rgba(245,238,216,0.4);
+      transition: all 0.3s; display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--cream); background: rgba(245,238,216,0.1); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    }
+    .hero-scroll span {
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.6rem;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    }
+    .scroll-line {
+      width: 1px; height: 40px; background: var(--gold);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%,100% { opacity: 0.3; transform: scaleY(0.5); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { position: relative; z-index: 1; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.8rem; display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--brown-dark); line-height: 1.2;
+    }
+    .section-line {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.8rem; margin-top: 1.2rem;
+    }
+    .section-line span { height: 1px; width: 60px; background: var(--gold); }
+    .section-line i { color: var(--gold); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--cream-light); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-frame {
+      position: relative; padding: 1.5rem 1.5rem 3rem 1.5rem;
+      background: var(--cream);
+      box-shadow: 8px 8px 0 var(--gold), 16px 16px 0 var(--brown-warm);
+    }
+    .about-img-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--brown-mid) 0%, var(--brown-warm) 50%, var(--gold) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .about-tag {
+      position: absolute; bottom: 0; right: -1.5rem;
+      background: var(--brown-dark); color: var(--gold-light);
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1rem; padding: 0.8rem 1.5rem;
+    }
+    .about-stat-bar {
+      display: flex; gap: 2rem; margin-top: 2.5rem;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--text-mid); margin-top: 0.3rem;
+    }
+    .about-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; color: var(--brown-dark); margin-bottom: 1.2rem;
+    }
+    .about-text p {
+      font-size: 1.1rem; line-height: 1.9; color: var(--text-mid);
+      margin-bottom: 1rem; font-weight: 300;
+    }
+    .about-features {
+      display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem;
+    }
+    .feat-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.82rem; letter-spacing: 0.08em; color: var(--text-mid);
+    }
+    .feat-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 0; flex-shrink: 0; }
+
+    /* ── MENU ── */
+    #menu { background: var(--brown-dark); }
+    #menu .section-title { color: var(--cream-light); }
+    #menu .section-label { color: var(--gold-light); }
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 0.5rem;
+      margin-bottom: 3rem; flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      background: transparent; color: var(--cream-dark);
+      border: 1px solid rgba(201,148,74,0.3);
+      padding: 0.6rem 1.5rem; cursor: pointer;
+      transition: all 0.3s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--gold); color: var(--brown-dark); border-color: var(--gold);
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .menu-item {
+      background: rgba(255,253,247,0.05);
+      border: 1px solid rgba(201,148,74,0.2);
+      padding: 1.8rem;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .menu-item:hover {
+      background: rgba(201,148,74,0.1);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .menu-item-top {
+      display: flex; justify-content: space-between; align-items: start;
+      margin-bottom: 0.6rem;
+    }
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--cream-light); line-height: 1.3;
+    }
+    .menu-price {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.9rem; color: var(--gold); letter-spacing: 0.05em;
+      white-space: nowrap; margin-left: 1rem;
+    }
+    .menu-desc {
+      font-size: 0.95rem; color: var(--cream-dark);
+      line-height: 1.7; font-weight: 300; opacity: 0.8;
+    }
+    .menu-tag {
+      display: inline-block; margin-top: 0.8rem;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+      background: rgba(201,148,74,0.2); color: var(--gold-light);
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--cream); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 220px);
+      gap: 1rem;
+    }
+    .gallery-item {
+      overflow: hidden; position: relative; cursor: pointer;
+    }
+    .gallery-item:first-child { grid-column: 1 / 2; grid-row: 1 / 3; }
+    .gallery-inner {
+      width: 100%; height: 100%;
+      background: var(--brown-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+      transition: transform 0.5s;
+    }
+    .gallery-item:hover .gallery-inner { transform: scale(1.05); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(59,31,14,0.7) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 1rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay p {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--cream-light);
+    }
+
+    /* Gallery bg colors for variety */
+    .g1 { background: linear-gradient(135deg, #6b3a1f, #c9944a); }
+    .g2 { background: linear-gradient(135deg, #3b1f0e, #9c5a2d); }
+    .g3 { background: linear-gradient(135deg, #9c5a2d, #e3b97a); }
+    .g4 { background: linear-gradient(135deg, #5a2d10, #c9944a); }
+    .g5 { background: linear-gradient(135deg, #3b1f0e, #6b3a1f); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--cream-light); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .testi-card {
+      background: var(--white); border: 1px solid var(--cream-dark);
+      padding: 2rem; position: relative;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .testi-card:hover { box-shadow: 6px 6px 0 var(--gold); transform: translate(-3px,-3px); }
+    .testi-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; color: var(--gold); opacity: 0.3;
+      line-height: 0.8; margin-bottom: 0.5rem;
+    }
+    .testi-text {
+      font-size: 1.05rem; line-height: 1.8; color: var(--text-mid);
+      font-style: italic; margin-bottom: 1.5rem; font-weight: 300;
+    }
+    .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--brown-warm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--cream-light);
+      font-family: 'Playfair Display', serif;
+    }
+    .testi-name {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--brown-dark); font-weight: 600;
+    }
+    .testi-loc { font-size: 0.85rem; color: var(--gold); margin-top: 0.1rem; }
+    .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.8rem; }
+
+    /* ── BOOKING ── */
+    #booking { background: var(--brown-mid); }
+    #booking .section-title { color: var(--cream-light); }
+    #booking .section-label { color: var(--gold-light); }
+    .booking-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .booking-info { color: var(--cream-dark); }
+    .booking-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; color: var(--cream-light); margin-bottom: 1rem;
+    }
+    .booking-info p { font-size: 1.05rem; line-height: 1.9; opacity: 0.85; margin-bottom: 1.5rem; font-weight: 300; }
+    .booking-details { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .b-detail {
+      display: flex; align-items: start; gap: 1rem;
+      font-size: 0.95rem; opacity: 0.85;
+    }
+    .b-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+    /* FORM */
+    .booking-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cream-dark); opacity: 0.8;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,253,247,0.08);
+      border: 1px solid rgba(201,148,74,0.3);
+      color: var(--cream-light);
+      padding: 0.9rem 1rem;
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--gold); background: rgba(201,148,74,0.08);
+    }
+    .form-group select option { background: var(--brown-mid); color: var(--cream-light); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+      background: var(--gold); color: var(--brown-dark);
+      border: none; padding: 1rem 2.5rem;
+      cursor: pointer; transition: all 0.3s; align-self: start;
+    }
+    .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .form-msg {
+      display: none; padding: 0.8rem 1rem;
+      background: rgba(201,148,74,0.2); border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.78rem; letter-spacing: 0.1em;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream-light); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-info { }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; color: var(--brown-dark); margin-bottom: 1.2rem;
+    }
+    .contact-info p { font-size: 1.05rem; line-height: 1.9; color: var(--text-mid); margin-bottom: 2rem; font-weight: 300; }
+    .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item { display: flex; align-items: start; gap: 1rem; }
+    .c-icon {
+      width: 40px; height: 40px; background: var(--brown-dark);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1.1rem; flex-shrink: 0;
+    }
+    .c-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.2rem;
+    }
+    .c-val { font-size: 1rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-form .form-group label { color: var(--text-mid); }
+    .contact-form input, .contact-form textarea {
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      color: var(--text-dark);
+      padding: 0.9rem 1rem;
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--gold); }
+    .contact-form textarea { min-height: 120px; resize: vertical; }
+    .contact-submit {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+      background: var(--brown-dark); color: var(--gold-light);
+      border: none; padding: 1rem 2.5rem;
+      cursor: pointer; transition: all 0.3s; align-self: start;
+    }
+    .contact-submit:hover { background: var(--brown-mid); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown-dark);
+      border-top: 1px solid rgba(201,148,74,0.3);
+      padding: 4rem 2rem 2rem;
+      color: var(--cream-dark);
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.6rem; display: block; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.95rem; opacity: 0.7; line-height: 1.8; font-weight: 300; }
+    .footer-col h4 {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a {
+      font-size: 0.92rem; color: var(--cream-dark); text-decoration: none;
+      opacity: 0.7; transition: opacity 0.3s, color 0.3s;
+    }
+    .footer-col ul li a:hover { opacity: 1; color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(201,148,74,0.15);
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: 0.82rem; opacity: 0.5; }
+    .social-links { display: flex; gap: 1rem; }
+    .social-links a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,148,74,0.3);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light); text-decoration: none; font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+    .social-links a:hover { background: var(--gold); color: var(--brown-dark); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 0; right: 0; bottom: 0; width: 260px; background: var(--brown-dark); padding: 5rem 2rem 2rem; gap: 1.5rem; z-index: 999; transform: translateX(100%); transition: transform 0.3s; }
+      .nav-links.open { display: flex; transform: translateX(0); }
+      .hamburger { display: flex; }
+      .about-grid, .booking-layout, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-column: 1 / -1; grid-row: auto; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .about-tag { right: 0; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .section-inner { padding: 4rem 1.2rem; }
+      .footer-top { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Retro <span>Roulade</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-book">Reserve a Table</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ornament">
+    <svg viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="350" cy="350" r="320" stroke="#c9944a" stroke-width="1"/>
+      <circle cx="350" cy="350" r="280" stroke="#c9944a" stroke-width="0.5"/>
+      <circle cx="350" cy="350" r="240" stroke="#c9944a" stroke-width="1"/>
+      <line x1="350" y1="30" x2="350" y2="670" stroke="#c9944a" stroke-width="0.5"/>
+      <line x1="30" y1="350" x2="670" y2="350" stroke="#c9944a" stroke-width="0.5"/>
+      <line x1="124" y1="124" x2="576" y2="576" stroke="#c9944a" stroke-width="0.5"/>
+      <line x1="576" y1="124" x2="124" y2="576" stroke="#c9944a" stroke-width="0.5"/>
+      <polygon points="350,70 630,210 630,490 350,630 70,490 70,210" stroke="#c9944a" stroke-width="0.5" fill="none"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <span class="hero-badge">Est. 2018 · Patiala, Punjab</span>
+    <h1 class="hero-title">Retro<br><em>Roulade</em><br>Café</h1>
+    <p class="hero-sub">Where Every Bite Tells a Story</p>
+    <div class="hero-divider">
+      <span></span>
+      <i>☕</i>
+      <span></span>
+    </div>
+    <p class="hero-desc">Artisan pastries, handcrafted roulades & specialty coffee in the heart of Patiala — wrapped in warmth and vintage charm.</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#booking" class="btn-outline">Book a Table</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-frame">
+          <div class="about-img-placeholder">🥐</div>
+          <div class="about-tag">Since 2018</div>
+        </div>
+        <div class="about-stat-bar">
+          <div class="stat"><div class="stat-num">7+</div><div class="stat-label">Years of Craft</div></div>
+          <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Menu Items</div></div>
+          <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Guests/mo</div></div>
+        </div>
+      </div>
+      <div class="about-text reveal reveal-delay-2">
+        <div class="section-label">Our Story</div>
+        <h3>A Café Born from <br>Passion & Nostalgia</h3>
+        <p>Nestled in the old lanes of Patiala, Retro Roulade Café was born from a love of classic European pastry and the warmth of old-school hospitality. Our founder, a trained pâtissier, envisioned a place where every bite feels like a cherished memory.</p>
+        <p>We craft each roulade, cake, and cup of coffee by hand — using premium ingredients and timeless recipes passed down through generations. Come for the coffee, stay for the stories.</p>
+        <div class="about-features">
+          <div class="feat-item"><div class="feat-dot"></div>Freshly baked every morning — zero preservatives</div>
+          <div class="feat-item"><div class="feat-dot"></div>Single-origin specialty coffee, brewed to order</div>
+          <div class="feat-item"><div class="feat-dot"></div>Custom celebration cakes & event catering</div>
+          <div class="feat-item"><div class="feat-dot"></div>Cozy seating for 30 + private event space</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">What We Offer</span>
+      <h2 class="section-title" style="color:var(--cream-light)">Our Menu</h2>
+      <div class="section-line"><span></span><i>🥐</i><span></span></div>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all')">All</button>
+      <button class="tab-btn" onclick="filterMenu('roulade')">Roulades</button>
+      <button class="tab-btn" onclick="filterMenu('pastry')">Pastries</button>
+      <button class="tab-btn" onclick="filterMenu('coffee')">Coffee</button>
+      <button class="tab-btn" onclick="filterMenu('cake')">Cakes</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <!-- Roulades -->
+      <div class="menu-item reveal" data-cat="roulade">
+        <div class="menu-item-top">
+          <div class="menu-name">Classic Swiss Roll</div>
+          <div class="menu-price">₹180</div>
+        </div>
+        <div class="menu-desc">Light vanilla sponge, whipped cream, dusted with powdered sugar. A timeless indulgence.</div>
+        <span class="menu-tag">Signature</span>
+      </div>
+      <div class="menu-item reveal reveal-delay-1" data-cat="roulade">
+        <div class="menu-item-top">
+          <div class="menu-name">Dark Chocolate Roulade</div>
+          <div class="menu-price">₹220</div>
+        </div>
+        <div class="menu-desc">Rich dark chocolate sponge, ganache filling, raspberries. Decadently unforgettable.</div>
+        <span class="menu-tag">Bestseller</span>
+      </div>
+      <div class="menu-item reveal reveal-delay-2" data-cat="roulade">
+        <div class="menu-item-top">
+          <div class="menu-name">Matcha Cream Roulade</div>
+          <div class="menu-price">₹240</div>
+        </div>
+        <div class="menu-desc">Japanese matcha sponge with sweet mascarpone cream and white chocolate drizzle.</div>
+        <span class="menu-tag">Chef's Pick</span>
+      </div>
+      <!-- Pastries -->
+      <div class="menu-item reveal" data-cat="pastry">
+        <div class="menu-item-top">
+          <div class="menu-name">Butter Croissant</div>
+          <div class="menu-price">₹120</div>
+        </div>
+        <div class="menu-desc">72-hour laminated dough, golden flaky layers. Best served warm with honey butter.</div>
+        <span class="menu-tag">Morning Fav</span>
+      </div>
+      <div class="menu-item reveal reveal-delay-1" data-cat="pastry">
+        <div class="menu-item-top">
+          <div class="menu-name">Almond Danish</div>
+          <div class="menu-price">₹150</div>
+        </div>
+        <div class="menu-desc">Flaky pastry layered with frangipane cream, toasted almond flakes & apricot glaze.</div>
+        <span class="menu-tag">Popular</span>
+      </div>
+      <!-- Coffee -->
+      <div class="menu-item reveal" data-cat="coffee">
+        <div class="menu-item-top">
+          <div class="menu-name">Retro Blend Espresso</div>
+          <div class="menu-price">₹100</div>
+        </div>
+        <div class="menu-desc">Our house-roasted single-origin blend. Bold, smooth, with notes of dark caramel.</div>
+        <span class="menu-tag">House Blend</span>
+      </div>
+      <div class="menu-item reveal reveal-delay-1" data-cat="coffee">
+        <div class="menu-item-top">
+          <div class="menu-name">Café au Lait</div>
+          <div class="menu-price">₹130</div>
+        </div>
+        <div class="menu-desc">Equal parts strong brewed coffee and steamed whole milk. Comforting & classic.</div>
+        <span class="menu-tag">Bestseller</span>
+      </div>
+      <div class="menu-item reveal reveal-delay-2" data-cat="coffee">
+        <div class="menu-item-top">
+          <div class="menu-name">Iced Mocha Float</div>
+          <div class="menu-price">₹180</div>
+        </div>
+        <div class="menu-desc">Cold brew, chocolate syrup, topped with a scoop of vanilla bean gelato.</div>
+        <span class="menu-tag">Summer Special</span>
+      </div>
+      <!-- Cakes -->
+      <div class="menu-item reveal" data-cat="cake">
+        <div class="menu-item-top">
+          <div class="menu-name">Vintage Victoria Sponge</div>
+          <div class="menu-price">₹280</div>
+        </div>
+        <div class="menu-desc">Classic British sponge, strawberry jam, fresh cream. Served by the slice.</div>
+        <span class="menu-tag">Weekend Only</span>
+      </div>
+      <div class="menu-item reveal reveal-delay-1" data-cat="cake">
+        <div class="menu-item-top">
+          <div class="menu-name">Custom Celebration Cake</div>
+          <div class="menu-price">From ₹800</div>
+        </div>
+        <div class="menu-desc">Personalized cakes for birthdays, anniversaries & events. 48-hr advance booking required.</div>
+        <span class="menu-tag">Order Ahead</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Inside the Café</span>
+      <h2 class="section-title">A Glimpse of Our World</h2>
+      <div class="section-line"><span></span><i>📷</i><span></span></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <div class="gallery-inner g1">🎂</div>
+        <div class="gallery-overlay"><p>Our Signature Roulades</p></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <div class="gallery-inner g2">☕</div>
+        <div class="gallery-overlay"><p>Specialty Coffee Bar</p></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <div class="gallery-inner g3">🥐</div>
+        <div class="gallery-overlay"><p>Fresh Pastry Display</p></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-1">
+        <div class="gallery-inner g4">🪑</div>
+        <div class="gallery-overlay"><p>Cozy Seating Area</p></div>
+      </div>
+      <div class="gallery-item reveal reveal-delay-2">
+        <div class="gallery-inner g5">🎉</div>
+        <div class="gallery-overlay"><p>Private Events Space</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">What People Say</span>
+      <h2 class="section-title">Loved by Patiala</h2>
+      <div class="section-line"><span></span><i>⭐</i><span></span></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">The chocolate roulade is absolutely divine. I've never tasted anything like it in Patiala. The ambiance takes you back in time — truly magical.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Ananya Sharma</div>
+            <div class="testi-loc">Patiala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Ordered a custom birthday cake and it exceeded all expectations. Beautiful, delicious, and delivered on time. My family was in awe.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rajveer Singh</div>
+            <div class="testi-loc">Patiala</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">The coffee is unmatched anywhere in the city. I come here every Saturday morning just for the Café au Lait and croissant combo. Pure bliss.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya Mehra</div>
+            <div class="testi-loc">Patiala</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Reserve Your Spot</span>
+      <h2 class="section-title" style="color:var(--cream-light)">Book a Table</h2>
+      <div class="section-line"><span></span><i>🗓️</i><span></span></div>
+    </div>
+    <div class="booking-layout">
+      <div class="booking-info reveal">
+        <h3>An Experience Worth Savoring</h3>
+        <p>Whether it's a quiet morning with a book, a catch-up with friends, or a private celebration — we're ready to make it memorable. Reserve your table and we'll take care of the rest.</p>
+        <div class="booking-details">
+          <div class="b-detail"><span class="b-icon">🕐</span><div><strong style="color:var(--gold-light)">Opening Hours</strong><br/>Mon–Fri: 8:00 AM – 9:00 PM<br/>Sat–Sun: 7:30 AM – 10:00 PM</div></div>
+          <div class="b-detail"><span class="b-icon">📍</span><div><strong style="color:var(--gold-light)">Location</strong><br/>22, Old Leela Bhawan Market<br/>Patiala, Punjab – 147001</div></div>
+          <div class="b-detail"><span class="b-icon">📞</span><div><strong style="color:var(--gold-light)">Phone</strong><br/>+91 98760 12345</div></div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="booking-form" id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="bName" placeholder="Full name" />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="bPhone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="bDate" />
+            </div>
+            <div class="form-group">
+              <label>Time</label>
+              <input type="time" id="bTime" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Number of Guests</label>
+            <select id="bGuests">
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option selected>3–4 Guests</option>
+              <option>5–6 Guests</option>
+              <option>Private Event (7+)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Special Requests</label>
+            <textarea id="bNote" placeholder="Dietary requirements, occasion, seating preference…"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitBooking()">Confirm Reservation →</button>
+          <div class="form-msg" id="bookingMsg">✓ Reservation received! We'll confirm via phone shortly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Contact Us</h2>
+      <div class="section-line"><span></span><i>✉️</i><span></span></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>We'd Love to Hear from You</h3>
+        <p>Have a question about our menu, a custom cake order, or an event inquiry? Drop us a message and we'll get back to you within 24 hours.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <div>
+              <div class="c-label">Address</div>
+              <div class="c-val">22, Old Leela Bhawan Market<br>Patiala, Punjab – 147001</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📞</div>
+            <div>
+              <div class="c-label">Phone</div>
+              <div class="c-val">+91 98760 12345</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">✉️</div>
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-val">hello@retroroulade.in</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">🕐</div>
+            <div>
+              <div class="c-label">Hours</div>
+              <div class="c-val">Mon–Fri: 8 AM – 9 PM<br>Sat–Sun: 7:30 AM – 10 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label style="color:var(--text-mid)">Your Name</label>
+            <input type="text" id="cName" placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label style="color:var(--text-mid)">Email Address</label>
+            <input type="email" id="cEmail" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label style="color:var(--text-mid)">Subject</label>
+            <input type="text" id="cSubject" placeholder="Custom cake / Event / General query" />
+          </div>
+          <div class="form-group">
+            <label style="color:var(--text-mid)">Message</label>
+            <textarea id="cMsg" placeholder="Tell us how we can help…"></textarea>
+          </div>
+          <button class="contact-submit" onclick="submitContact()">Send Message →</button>
+          <div class="form-msg" id="contactMsg" style="background:rgba(107,58,31,0.1);border-color:var(--brown-warm);color:var(--brown-mid)">✓ Message sent! We'll reply within 24 hours.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo">Retro <span>Roulade</span></a>
+        <p>Artisan pastries, handcrafted roulades & specialty coffee in the heart of Patiala. Open every day.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#booking">Table Booking</a></li>
+          <li><a href="#contact">Custom Cakes</a></li>
+          <li><a href="#contact">Event Catering</a></li>
+          <li><a href="#contact">Gift Hampers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <ul>
+          <li><a>Mon–Fri: 8am–9pm</a></li>
+          <li><a>Sat–Sun: 7:30am–10pm</a></li>
+          <li><a>+91 98760 12345</a></li>
+          <li><a>hello@retroroulade.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Retro Roulade Café, Patiala. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#">f</a>
+        <a href="#">in</a>
+        <a href="#">ig</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Hamburger menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Menu filter
+  function filterMenu(cat) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+
+  // Booking form
+  function submitBooking() {
+    const name = document.getElementById('bName').value.trim();
+    const phone = document.getElementById('bPhone').value.trim();
+    const date = document.getElementById('bDate').value;
+    const time = document.getElementById('bTime').value;
+    if (!name || !phone || !date || !time) {
+      alert('Please fill in Name, Phone, Date and Time.');
+      return;
+    }
+    document.getElementById('bookingMsg').style.display = 'block';
+    document.getElementById('bName').value = '';
+    document.getElementById('bPhone').value = '';
+    document.getElementById('bDate').value = '';
+    document.getElementById('bTime').value = '';
+    document.getElementById('bNote').value = '';
+    setTimeout(() => { document.getElementById('bookingMsg').style.display = 'none'; }, 5000);
+  }
+
+  // Contact form
+  function submitContact() {
+    const name = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const msg = document.getElementById('cMsg').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in Name, Email, and Message.');
+      return;
+    }
+    document.getElementById('contactMsg').style.display = 'block';
+    document.getElementById('cName').value = '';
+    document.getElementById('cEmail').value = '';
+    document.getElementById('cSubject').value = '';
+    document.getElementById('cMsg').value = '';
+    setTimeout(() => { document.getElementById('contactMsg').style.display = 'none'; }, 5000);
+  }
+
+  // Set min date for booking
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('bDate').min = today;
+</script>
+</body>
+</html>
